@@ -1,4 +1,3 @@
-
 #pragma once
 
 #define byte win_byte_override
@@ -9,7 +8,6 @@
 #endif
 #include "Windows.h"
 #endif
-
 #include <sqlext.h> // ODBC
 #include <sqltypes.h> 
 #include <sql.h>

@@ -52,7 +52,7 @@ target_link_directories(Laborator PRIVATE /opt/homebrew/lib)
 target_link_libraries(Laborator PRIVATE odbc)
 
 add_subdirectory(
-        ${CMAKE_CURRENT_SOURCE_DIR}/../GoogleTests/googletest
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../GoogleTests/googletest
         ${CMAKE_CURRENT_BINARY_DIR}/googletest
         EXCLUDE_FROM_ALL
 )
