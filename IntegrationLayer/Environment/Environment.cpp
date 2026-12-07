@@ -13,7 +13,7 @@ std::string Environment::getValue(const std::string& key) const
 {
 	std::ifstream file("/Users/teodormnk/Facultate/An_III/Sem_I/Laboratoare/VVSS/Laboratoare/Laborator/.env");
 	if (!file.is_open())
-		return "";
+		throw FileNotFoundException(".env file not found");
 	std::string line;
 	//while (!file.eof()) file >> line;
 	while (std::getline(file, line))
@@ -24,5 +24,5 @@ std::string Environment::getValue(const std::string& key) const
 			return line.substr(key.size() + 1);
 	}
 
-	return "";
+	throw FileNotFoundException("Key not found");
 }

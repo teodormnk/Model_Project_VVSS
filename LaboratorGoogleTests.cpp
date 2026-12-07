@@ -2,6 +2,7 @@
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
 #include "Student.h"
+#include "Environment.h"
 
 TEST(TestCaseName, TestName) {
     EXPECT_EQ(1, 1);
@@ -75,4 +76,27 @@ TEST(TestCaseName, AvgInEmptyVector) {
     } catch (const std::invalid_argument& exception) {
         EXPECT_EQ(std::string(exception.what()), "Vector gol!");
     }
+}
+
+// TEST(TestCaseName, AvgInEmptyVectorMessage) {
+//     std::vector<double> vector = {};
+//     try {
+//         calculateAvgInVector(vector);
+//     } catch (const std::invalid_argument& exception) {
+//         EXPECT_EQ(std::string(exception.what()), "Empty vector!");
+//     }
+// }
+
+TEST(ExceptionTests, AvgEmptyVectorThrow) {
+    std::vector<double> vector = {};
+    EXPECT_ANY_THROW(calculateAvgInVector(vector));
+}
+
+TEST(ExceptionTests, FileNotFoundExceptionTest) {
+    EXPECT_THROW(Environment::getInstance()->getValue("value_that_does_not_exist"), FileNotFoundException);
+}
+
+TEST(TestCaseName, CazuriSpeciale) {
+    FAIL(); // marcheaza imediat tesul ca si fail si se opreste
+    ADD_FAILURE(); // testul va esua, dar mai continua si cu alte operatii, nu se opreste imediat
 }

@@ -32,6 +32,7 @@ add_executable(Laborator
         ServiceLayer/StudentService.h
         DomainLayer/StudentDomain.cpp
         DomainLayer/StudentDomain.h
+        Utils/FileNotFoundException.h
 )
 
 
@@ -73,6 +74,9 @@ add_executable(LaboratorTests
         RepositoryLayer/StudentRepositoryLayer/StudentRepository.cpp
         DomainLayer/StudentDomain.cpp
         ServiceLayer/StudentService.cpp
+        Utils/Latch.h
+        Utils/ThreadSafeQueue.h
+        Utils/threads_tests.cpp
 )
 target_include_directories(LaboratorTests PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/Utils
