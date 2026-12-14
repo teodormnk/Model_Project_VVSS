@@ -3,11 +3,11 @@
 #include "pch.h"
 #include "LoggerSingleton.h"
 
-class User
+class TestUser
 {
 public: // constructori si destructori
-	User() = default;
-	User(
+	TestUser() = default;
+	TestUser(
 		std::string firstName,
 		std::string lastName,
 		std::string email,
@@ -15,11 +15,11 @@ public: // constructori si destructori
 		std::string phone,
 		int id = 0
 	);
-	User(const User& other);
-	User(User&& other);
-	User& operator=(const User& other);
-	User& operator=(User&& other);
-	virtual ~User() = default;
+	TestUser(const TestUser& other);
+	TestUser(TestUser&& other);
+	TestUser& operator=(const TestUser& other);
+	TestUser& operator=(TestUser&& other);
+	virtual ~TestUser() = default;
 
 public: // getteri
 	int         getID()        const;

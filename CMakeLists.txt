@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.14)
 project(Laborator)
 
 set(CMAKE_CXX_STANDARD 23)
@@ -6,7 +6,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED True)
 
 if(APPLE)
     list(APPEND CMAKE_PREFIX_PATH "/opt/homebrew/opt/unixodbc" "/opt/homebrew")
+    find_library(SYSTEM_CONFIGURATION_FRAMEWORK SystemConfiguration REQUIRED)
+    find_library(CORE_FOUNDATION_FRAMEWORK CoreFoundation REQUIRED)
 endif()
+include(FetchContent)
 
 include_directories(Utils EntityLayer IntegrationLayer/Logger)
 
@@ -33,7 +36,11 @@ add_executable(Laborator
         DomainLayer/StudentDomain.cpp
         DomainLayer/StudentDomain.h
         Utils/FileNotFoundException.h
+        IntegrationLayer/Networking/Networking.cpp
+        IntegrationLayer/Networking/Networking.h
 )
+
+target_compile_definitions(Laborator PRIVATE CPPHTTPLIB_OPENSSL_SUPPORT)
 
 
 target_include_directories(Laborator PRIVATE
@@ -43,6 +50,7 @@ target_include_directories(Laborator PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/IntegrationLayer/Database
         ${CMAKE_CURRENT_SOURCE_DIR}/IntegrationLayer/Environment
         ${CMAKE_CURRENT_SOURCE_DIR}/IntegrationLayer/Logger
+        ${CMAKE_CURRENT_SOURCE_DIR}/IntegrationLayer/Networking
         ${CMAKE_CURRENT_SOURCE_DIR}/RepositoryLayer/StudentRepositoryLayer
         ${CMAKE_CURRENT_SOURCE_DIR}/ServiceLayer
         ${CMAKE_CURRENT_SOURCE_DIR}/DomainLayer
@@ -50,7 +58,11 @@ target_include_directories(Laborator PRIVATE
 )
 
 target_link_directories(Laborator PRIVATE /opt/homebrew/lib)
-target_link_libraries(Laborator PRIVATE odbc)
+target_link_libraries(Laborator PRIVATE odbc nlohmann_json::nlohmann_json OpenSSL::SSL OpenSSL::Crypto)
+
+if(APPLE)
+    target_link_libraries(Laborator PRIVATE "${SYSTEM_CONFIGURATION_FRAMEWORK}" "${CORE_FOUNDATION_FRAMEWORK}")
+endif()
 
 add_subdirectory(
         ${CMAKE_CURRENT_SOURCE_DIR}/../../GoogleTests/googletest
@@ -59,6 +71,15 @@ add_subdirectory(
 )
 
 enable_testing()
+
+find_package(OpenSSL REQUIRED)
+
+FetchContent_Declare(
+        nlohmann_json
+        GIT_REPOSITORY https://github.com/nlohmann/json.git
+        GIT_TAG v3.12.0
+)
+FetchContent_MakeAvailable(nlohmann_json)
 
 add_executable(LaboratorTests
         LaboratorGoogleTests.cpp
@@ -89,7 +110,7 @@ target_include_directories(LaboratorTests PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/DomainLayer
         /opt/homebrew/include
 )
-target_link_libraries(LaboratorTests PRIVATE GTest::gtest_main GTest::gmock odbc)
+target_link_libraries(LaboratorTests PRIVATE GTest::gtest_main GTest::gmock odbc OpenSSL::SSL OpenSSL::Crypto)
 target_link_directories(LaboratorTests PRIVATE /opt/homebrew/lib)
 
 include(GoogleTest)

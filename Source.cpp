@@ -1,21 +1,34 @@
-#include "Student.h"
-#include "LoggerSingleton.h"
-#include "Environment.h"
-#include "Database.h"
-#include "StudentDomain.h"
-#include "StudentService.h"
+// bibl are un obiect intern Client
+#include "httplib.h"
+#include <nlohmann/json.hpp>
 
 // using namespace std;
+struct TestUser {
+	std::string name, craft;
+
+	NLOHMANN_DEFINE_TYPE_INTRUSIVE(TestUser, name, craft) // publica in clase!!!
+};
+
 
 int main()
 {
-	std::string postgres_conn = Environment::getInstance()->getValue("POSTGRES_CONN_STRING");
+	// http://api.open-notify.org/astros.json
+	// httplib::Client client("http://api.open-notify.org");
+	// if(auto result = client.Get("/astros.json")) {
+	// 	std::cout << result->status << "\n";
+	// 	//std::cout << result->body << "\n";
+	// 	auto json = nlohmann::json::parse(result->body);
+	// 	//std::string name = json["people"][2]["name"].get<std::string>();
+	// 	//std::string craft = json["people"][2]["craft"].get<std::string>();
+	// 	TestUser user = json["people"][2].get<TestUser>();
+	// 	std::cout << user.name << " " << user.craft;
+	// }
 
-	Database postgres_database(postgres_conn);
-	StudentRepository repo(postgres_database);
-	StudentDomain domain(repo);
-	StudentService service(domain);
-	service.deleteStudent(5000);
-
+	// https://randomuser.me/api
+	httplib::Client client("https://randomuser.me");
+	if (auto result = client.Get("/api/")) {
+		std::cout << result->status << "\n";
+		std::cout << result->body << "\n";
+	}
 	return 0;
 }

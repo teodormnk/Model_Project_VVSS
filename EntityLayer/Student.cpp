@@ -10,7 +10,7 @@ Student::Student(
 	std::string matriculationNumber,
 	int studyYear,
 	int id)
-	: User(firstName, lastName, email, address, phone, id),
+	: TestUser(firstName, lastName, email, address, phone, id),
 	m_matriculationNumber { matriculationNumber },
 	m_studyYear           { studyYear           }
 {
@@ -21,14 +21,14 @@ Student::Student(
 }
 
 Student::Student(const Student& other)
-	: User(other),
+	: TestUser(other),
 	m_matriculationNumber { other.m_matriculationNumber },
 	m_studyYear           { other.m_studyYear           }
 {
 }
 
 Student::Student(Student&& other)
-	: User(std::move(other)),
+	: TestUser(std::move(other)),
 	m_matriculationNumber{ std::move(other.m_matriculationNumber) },
 	m_studyYear          { other.m_studyYear                      }
 {
@@ -38,7 +38,7 @@ Student& Student::operator=(const Student& other)
 {
 	if (this != &other)
 	{
-		User::operator=(other);
+		TestUser::operator=(other);
 		m_matriculationNumber = other.m_matriculationNumber;
 		m_studyYear           = other.m_studyYear          ;
 	}
@@ -49,7 +49,7 @@ Student& Student::operator=(Student&& other)
 {
 	if (this != &other)
 	{
-		User::operator=(std::move(other));
+		TestUser::operator=(std::move(other));
 		m_matriculationNumber = std::move(other.m_matriculationNumber);
 		m_studyYear           = other.m_studyYear                     ;
 	}

@@ -1,6 +1,6 @@
 #include "User.h"
 
-User::User(
+TestUser::TestUser(
     std::string firstName,
     std::string lastName,
     std::string email,
@@ -28,7 +28,7 @@ User::User(
         LoggerSingleton::getLoggerInstance()->log("Telefonul utilizatorului este invalid", Logger::Level::Error);
 }
 
-User::User(const User& other)
+TestUser::TestUser(const TestUser& other)
     :
     m_firstName{ other.m_firstName },
     m_lastName { other.m_lastName  },
@@ -39,7 +39,7 @@ User::User(const User& other)
 {
 }
 
-User::User(User&& other)
+TestUser::TestUser(TestUser&& other)
     :
     m_firstName { std::move(other.m_firstName) },
     m_lastName  { std::move(other.m_lastName ) },
@@ -50,7 +50,7 @@ User::User(User&& other)
 {
 }
 
-User& User::operator=(const User& other)
+TestUser& TestUser::operator=(const TestUser& other)
 {
     if (this != &other) 
     {
@@ -64,7 +64,7 @@ User& User::operator=(const User& other)
     return *this;
 }
 
-User& User::operator=(User&& other)
+TestUser& TestUser::operator=(TestUser&& other)
 {
     if (this != &other)
     {
@@ -79,42 +79,42 @@ User& User::operator=(User&& other)
     return *this;
 }
 
-int User::getID() const
+int TestUser::getID() const
 {
     return m_id;
 }
 
-std::string User::getFirstName() const
+std::string TestUser::getFirstName() const
 {
     return m_firstName;
 }
 
-std::string User::getLastName() const
+std::string TestUser::getLastName() const
 {
     return m_lastName;
 }
 
-std::string User::getEmail() const
+std::string TestUser::getEmail() const
 {
     return m_email;
 }
 
-std::string User::getAddress() const
+std::string TestUser::getAddress() const
 {
     return m_address;
 }
 
-std::string User::getPhone() const
+std::string TestUser::getPhone() const
 {
     return m_phone;
 }
 
-void User::setID(int id)
+void TestUser::setID(int id)
 {
     m_id = id;
 }
 
-void User::setFirstName(const std::string& firstName)
+void TestUser::setFirstName(const std::string& firstName)
 {
     if (firstName.empty())
         LoggerSingleton::getLoggerInstance()->log("Numele utilizatorului nu poate fi gol", Logger::Level::Error);
@@ -122,7 +122,7 @@ void User::setFirstName(const std::string& firstName)
         m_firstName = firstName;
 }
 
-void User::setLastName(const std::string& lastName)
+void TestUser::setLastName(const std::string& lastName)
 {
     if (lastName.empty())
         LoggerSingleton::getLoggerInstance()->log("Numele utilizatorului nu poate fi gol", Logger::Level::Error);
@@ -130,7 +130,7 @@ void User::setLastName(const std::string& lastName)
         m_lastName = lastName;
 }
 
-void User::setEmail(const std::string& email)
+void TestUser::setEmail(const std::string& email)
 {
     if (email.empty() || email.find("@") == std::string::npos)
         LoggerSingleton::getLoggerInstance()->log("Email-ul utilizatorului este invalid", Logger::Level::Error);
@@ -138,7 +138,7 @@ void User::setEmail(const std::string& email)
         m_email = email;
 }
 
-void User::setAddress(const std::string& address)
+void TestUser::setAddress(const std::string& address)
 {
     if (address.empty())
         LoggerSingleton::getLoggerInstance()->log("Adresa utilizatorului nu este completata", Logger::Level::Error);
@@ -146,7 +146,7 @@ void User::setAddress(const std::string& address)
         m_address = address;
 }
 
-void User::setPhone(const std::string& phone)
+void TestUser::setPhone(const std::string& phone)
 {
     if (phone.size() != 10)
         LoggerSingleton::getLoggerInstance()->log("Telefonul utilizatorului este invalid", Logger::Level::Error);
@@ -154,7 +154,7 @@ void User::setPhone(const std::string& phone)
         m_phone = phone;
 }
 
-void User::printInformations() const
+void TestUser::printInformations() const
 {
     std::println("User: {}, {}, {}, {}, {}, {}",
         m_firstName,

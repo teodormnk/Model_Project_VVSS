@@ -2,7 +2,7 @@
 
 #include "User.h"
 
-class Student : public User
+class Student : public TestUser
 {
 public:
 	Student() = default;
